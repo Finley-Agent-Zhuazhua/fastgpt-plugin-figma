@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.pkg
+.secrets.local.json
+.env
+.env.*
+!.env.example
