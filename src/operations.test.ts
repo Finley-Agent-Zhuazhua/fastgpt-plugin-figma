@@ -42,6 +42,13 @@ describe("Figma schemas and URL construction", () => {
     expect(url.searchParams.get("token")).toBeNull();
     expect(() => buildFigmaUrl("https://api.figma.com?token=bad", "/v1/files/abc")).toThrow(/query string/);
   });
+
+  it("does not allow the token to be sent to an unapproved host", () => {
+    expect(() => buildFigmaUrl("https://attacker.example", "/v1/files/abc")).toThrow(/https:\/\/api\.figma\.com/);
+    expect(() => buildFigmaUrl("http://api.figma.com", "/v1/files/abc")).toThrow(/https:\/\/api\.figma\.com/);
+    expect(() => buildFigmaUrl("https://api.figma.com.evil.example", "/v1/files/abc")).toThrow(/https:\/\/api\.figma\.com/);
+    expect(() => buildFigmaUrl("https://api.figma.com/proxy", "/v1/files/abc")).toThrow(/origin/);
+  });
 });
 
 describe("Figma operations", () => {

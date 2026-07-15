@@ -4,11 +4,18 @@ export const DEFAULT_REQUEST_TIMEOUT_MS = 30_000;
 
 export function buildFigmaUrl(baseUrl: string, resourcePath: string, query: Record<string, string | undefined> = {}): URL {
   const parsedBase = new URL(baseUrl);
-  if (!["http:", "https:"].includes(parsedBase.protocol)) {
-    throw new Error("Figma base URL must use http or https");
+  if (parsedBase.protocol !== "https:" || parsedBase.hostname !== "api.figma.com") {
+    throw new Error("Figma base URL must be https://api.figma.com");
   }
-  if (parsedBase.search || parsedBase.hash) {
-    throw new Error("Figma base URL must not include a query string or fragment");
+  if (
+    parsedBase.port ||
+    parsedBase.username ||
+    parsedBase.password ||
+    parsedBase.pathname !== "/" ||
+    parsedBase.search ||
+    parsedBase.hash
+  ) {
+    throw new Error("Figma base URL must be the api.figma.com origin without path, query string, or fragment");
   }
 
   const normalizedBase = parsedBase.toString().replace(/\/$/, "");

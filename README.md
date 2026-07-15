@@ -16,7 +16,7 @@
 在 FastGPT 中配置：
 
 - `accessToken`：必填 Figma Personal Access Token，作为 secret 保存，并只通过 `X-Figma-Token` 请求头发送。
-- `baseUrl`：可选，默认为 `https://api.figma.com`；不要填写 query string、fragment 或 token。
+- `baseUrl`：可选，默认为 `https://api.figma.com`；安全原因只允许填写这个 HTTPS origin，不接受其他主机、路径、query string、fragment 或 token。
 
 不要把 token 写入输入、README、测试快照或 Git。插件不调用 shell、不创建本地进程，也不会把 token 放进 URL 或输出。
 
